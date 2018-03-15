@@ -11,14 +11,14 @@ $ openssl genrsa -out MyRootCA.key 2048
 $ openssl req -x509 -new -nodes -key MyRootCA.key -sha256 -days 1024 -out MyRootCA.pem
 ```
 
-**Generate client key & certificate signing request**
+**Generate server key & certificate signing request**
 
 ```
 $ openssl genrsa -out MyServer.key 2048
 $ openssl req -new -key MyServer.key -out MyServer.csr
 ```
 
-**Generate client certificate based on our own CA certificate**
+**Generate server certificate based on our own CA certificate**
 
 ```
 $ openssl x509 -req -in MyServer.csr -CA MyRootCA.pem -CAkey MyRootCA.key -CAcreateserial -out MyServer.pem -days 1024 -sha256
@@ -51,9 +51,9 @@ config :ex_dgraph, ExDgraph,
   cacertfile: '/path/to/MyRootCA.pem'
 ```
 
-You also have to provide the respective certificates and key to the server and start it with the following options:
+You also have to provide the respective server certificates and key to the server and start it with the following options:
 
 ```
-command: dgraph server --my=server:7080 --memory_mb=2048 --zero=zero:5080 --tls_on --tls_ca_certs=/path/to/cert/in/container/MyRootCA.pem --tls_cert=/path/to/cert/in/container/MyServer1.pem --tls_cert_key=/path/to/cert/in/container/MyServer1.key
+command: dgraph server --my=server:7080 --memory_mb=2048 --zero=zero:5080 --tls_on --tls_ca_certs=/path/to/cert/in/container/MyRootCA.pem --tls_cert=/path/to/cert/in/container/MyServer.pem --tls_cert_key=/path/to/cert/in/container/MyServer.key
 ```
 
