@@ -1,5 +1,5 @@
 ## Introduction
-Use TLS client authentication to encrypt the communication to your server and authenticate the client. The Dgraph server assumes that if `--tls_on` is set, then the server has a cert and key loaded. This would be used to authenticate that the server we are talking to is correct. The flag `--tls_client_auth=REQUIREANDVERIFY` makes sure that the server requires and verfies a certificate.
+Use TLS client authentication to encrypt the communication to your server and authenticate the client. The Dgraph server assumes that if `--tls_on` is set, then the server has a cert and key loaded. This would be used to authenticate that the server we are talking to is correct. The flag `--tls_client_auth=REQUIREANDVERIFY` makes sure that the server requires and verifies a certificate.
 
 ## Create a self-signed CA & client certificate with OpenSSL
 Attention: Make sure that the common name is your server name and don't set a password challenge, email or optional company name.
